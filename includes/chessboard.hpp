@@ -17,6 +17,7 @@ private:
 public:
 	Chessboard();
 
+	t_square	*getChessboard();
 	t_square	&getSquare(int index);
 	t_square	&getSquare(int x, int y);
 	void		movPiece(int from, int to);

@@ -4,15 +4,13 @@
 #include <graphics.h>
 #include <chessboard.hpp>
 
-struct t_ctx;
-
 class Render
 {
 private:
 	t_ctx	*ctx;
 
 public:
-	Render();
+	Render(t_ctx *ctx);
 
 	void	renderChessboard(t_square *chessboard);
 	void	renderSquare(t_square *square);

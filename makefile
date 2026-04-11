@@ -20,7 +20,10 @@ SRCS		= $(SRCDIR)/main.cpp \
 		  $(SRCDIR)/graphics/pieces/bitmap_empty.c \
 		  $(SRCDIR)/graphics/pieces/bitmap_is_mov.c \
 		  $(SRCDIR)/graphics/pieces/bitmap_pieces.c \
-		  $(SRCDIR)/game/chessboard.cpp
+		  $(SRCDIR)/game/chessboard.cpp \
+		  $(SRCDIR)/game/render.cpp \
+		  $(SRCDIR)/game/piece/foo.cpp \
+		  $(SRCDIR)/game/piece/piece.cpp
 
 OBJS		= $(patsubst $(SRCDIR)/%.c,$(OBJDIR)/%.o,$(filter %.c,$(SRCS))) \
 		  $(patsubst $(SRCDIR)/%.cpp,$(OBJDIR)/%.o,$(filter %.cpp,$(SRCS)))

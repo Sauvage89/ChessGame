@@ -15,23 +15,27 @@
 /* ------------------------------------------------------------------------- */
 #include <graphics.h>
 #include <chessboard.hpp>
+#include <render.hpp>
 
 int	main()
 {
 	t_ctx	*ctx;
 	char	title[] = "Chessgame";
 	Chessboard	*chessboard;
+	Render		*render;
 
-	chessboard = new Chessboard();
-	printf("truc\n");
-	
 	ctx = ft_init_screen(800, 800, title);
 	init_bitmap_pieces();
-	init_chessboard_piece(ctx);
-	mlx_put_image_to_window(ctx->mlx, ctx->mlx_win, ctx->img.img, 0, 0);
+
+	chessboard = new Chessboard();
+	render = new Render(ctx);
+	render->renderChessboard((chessboard->getChessboard()));
+
 	printf("\n");
+	mlx_put_image_to_window(ctx->mlx, ctx->mlx_win, ctx->img.img, 0, 0);
 	mlx_loop(ctx->mlx);
 
 	chessboard += 1;
+	render += 1;
 	return (0);
 }

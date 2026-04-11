@@ -9,7 +9,7 @@
 /*      8888  /____Y88b  Y88   |     Y8/      /____Y88b  Y888   | 888        */
 /*   \__88P' /      Y88b  "8__/       Y      /      Y88b  "88__/  888___     */
 /*                                                                           */
-/*       Updated: 10/04/2026 18:13:19                                        */
+/*       Updated: 11/04/2026 11:19:43                                        */
 /*       Created: 09/03/2026 00:39:13                                        */
 /*       Created by: sauvage                                                 */
 /* ------------------------------------------------------------------------- */
@@ -53,6 +53,7 @@ void	put_pixel(t_ctx *ctx, int x, int y, int color);
 void	init_chessboard_piece(t_ctx *ctx);
 void	put_bitmap_pieces(t_ctx *ctx, unsigned char *pieces, int i, int color);
 void    ft_printf();
+void	put_chessboard_i(t_ctx *ctx, char ctx_chessboard, char i);
 void    put_chessboard_move_piece(
     t_ctx *ctx,
     char ctx1_chessboard,
@@ -60,6 +61,7 @@ void    put_chessboard_move_piece(
     char ctx2_chessboard,
     char i2
 );
+
 
 #ifdef __cplusplus
 }
