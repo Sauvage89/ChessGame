@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------------- */
 /*                                                                           */
-/*       bitmap_empty.c                                                      */
+/*       main.c                                                              */
 /*                                                                           */
 /*   ,d88~~\      e      888   | Y88b      /      e       e88~~\  888~~      */
 /*   8888        d8b     888   |  Y88b    /      d8b     d888     888___     */
@@ -9,10 +9,29 @@
 /*      8888  /____Y88b  Y88   |     Y8/      /____Y88b  Y888   | 888        */
 /*   \__88P' /      Y88b  "8__/       Y      /      Y88b  "88__/  888___     */
 /*                                                                           */
-/*       Updated: 10/03/2026 17:40:08                                        */
-/*       Created: 10/03/2026 17:39:51                                        */
+/*       Updated: 05/04/2026 20:30:20                                        */
+/*       Created: 09/03/2026 00:00:46                                        */
 /*       Created by: sauvage                                                 */
 /* ------------------------------------------------------------------------- */
-#include <pieces.h>
+#include <graphics.h>
+#include <chessboard.hpp>
 
-unsigned char	BITMAP_EMPTY[PIECE_BITS] = {0};
+int	main()
+{
+	t_ctx	*ctx;
+	char	title[] = "Chessgame";
+	Chessboard	*chessboard;
+
+	chessboard = new Chessboard();
+	printf("truc\n");
+	
+	ctx = ft_init_screen(800, 800, title);
+	init_bitmap_pieces();
+	init_chessboard_piece(ctx);
+	mlx_put_image_to_window(ctx->mlx, ctx->mlx_win, ctx->img.img, 0, 0);
+	printf("\n");
+	mlx_loop(ctx->mlx);
+
+	chessboard += 1;
+	return (0);
+}

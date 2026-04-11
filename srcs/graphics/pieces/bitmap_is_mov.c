@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------------- */
 /*                                                                           */
-/*       ft.h                                                                */
+/*       bitmap_is_mov.c                                                     */
 /*                                                                           */
 /*   ,d88~~\      e      888   | Y88b      /      e       e88~~\  888~~      */
 /*   8888        d8b     888   |  Y88b    /      d8b     d888     888___     */
@@ -9,19 +9,37 @@
 /*      8888  /____Y88b  Y88   |     Y8/      /____Y88b  Y888   | 888        */
 /*   \__88P' /      Y88b  "8__/       Y      /      Y88b  "88__/  888___     */
 /*                                                                           */
-/*       Updated: 10/03/2026 17:47:36                                        */
-/*       Created: 09/03/2026 00:15:32                                        */
+/*       Updated: 10/04/2026 18:10:41                                        */
+/*       Created: 10/03/2026 17:52:53                                        */
 /*       Created by: sauvage                                                 */
 /* ------------------------------------------------------------------------- */
-#ifndef FT_H
-# define FT_H
+#include <graphicsPieces.h>
 
-#include <stdio.h>
-#include <graphics.h>
+unsigned char	BITMAP_IS_MOV[PIECE_BITS] = {0};
 
-extern unsigned char	*BITMAP_PIECES[8];
+void	init_circle_is_mov(int cx, int cy, int r)
+{
+	int	x;
+	int	y;
+	int	bit_index;
 
-void	ft_printf();
-void	put_chessboard_move_piece(t_ctx *ctx, char ctx1_chessboard, char i1, char ctx2_chessboard, char i2);
+	y = -1;
+	r *= r;
+	while (++y < r)
+	{
+		x = -1;
+		while (++x < PIECE_SIZE)
+		{
+			if ((x - cx)*(x - cx) + (y - cy)*(y - cy) <= r)
+			{
+				bit_index = y * PIECE_SIZE + x;
+				BITMAP_IS_MOV[bit_index / 8] |= (1 << (7 - (bit_index % 8)));
+			}
+		}
+	}
+}
 
-#endif // FT_H
+void	init_bitmap_is_mov(void)
+{
+	init_circle_is_mov(50, 50, 15);
+}

@@ -9,11 +9,11 @@
 /*      8888  /____Y88b  Y88   |     Y8/      /____Y88b  Y888   | 888        */
 /*   \__88P' /      Y88b  "8__/       Y      /      Y88b  "88__/  888___     */
 /*                                                                           */
-/*       Updated: 09/03/2026 23:44:56                                        */
+/*       Updated: 10/04/2026 18:10:37                                        */
 /*       Created: 09/03/2026 16:17:37                                        */
 /*       Created by: sauvage                                                 */
 /* ------------------------------------------------------------------------- */
-#include <pieces.h>
+#include <graphicsPieces.h>
 
 unsigned char	BITMAP_FOO[PIECE_BITS] = {0};
 

@@ -1,38 +1,57 @@
-CC			= cc
-CFLAGSDEBUG		= -Wall -Wextra -Werror -g3 -O0 -I/usr/include -Imlx_linux -Iincludes
-CFLAGTEST		= -g -O0 -I/usr/include -Imlx_linux -Iincludes
-CFLAGSRELEASE		= -Wall -Wextra -Werror -O3 -I/usr/include -Imlx_Linux -Iincludes
-CFLAGS			= $(CFLAGSDEBUG)
-LINKFLAG		= -Lmlx_linux -lmlx_Linux -L/usr/lib -lXext -lX11 -lm -lz
-SRCDIR			= srcs
-INCLUDEDIR		= includes
-OBJDIR			= objs
-SRCS			= $(SRCDIR)/main.c \
-			$(SRCDIR)/graphics/init_mlx.c \
-			$(SRCDIR)/graphics/put_chessboard.c \
-			$(SRCDIR)/graphics/put_basic.c \
-			$(SRCDIR)/pieces/bitmap_pawn.c \
-			$(SRCDIR)/pieces/bitmap_rook.c \
-			$(SRCDIR)/pieces/bitmap_foo.c \
-			$(SRCDIR)/pieces/bitmap_horse.c \
-			$(SRCDIR)/pieces/bitmap_queen.c \
-			$(SRCDIR)/pieces/bitmap_king.c \
-			$(SRCDIR)/pieces/bitmap_empty.c \
-			$(SRCDIR)/pieces/bitmap_is_mov.c \
-			$(SRCDIR)/pieces/bitmap_pieces.c
-OBJS			= $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
-TARGET			= chessgame
+NAME		= chessgame
+CC		= cc
+CXX		= g++
+SRCDIR		= srcs
+OBJDIR		= objs
+INCLUDEDIR	= includes
+CFLAGS		= -Wall -Wextra -Werror -g3 -O0 -I$(INCLUDEDIR) -Imlx_linux
+CXXFLAGS	= -Wall -Wextra -Werror -g3 -O0 -I$(INCLUDEDIR) -Imlx_linux
+LINKFLAGS	= -Lmlx_linux -lmlx_Linux -L/usr/lib -lXext -lX11 -lm -lz
+SRCS		= $(SRCDIR)/main.cpp \
+		  $(SRCDIR)/graphics/init_mlx.c \
+		  $(SRCDIR)/graphics/put_chessboard.c \
+		  $(SRCDIR)/graphics/put_basic.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_pawn.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_rook.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_foo.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_horse.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_queen.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_king.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_empty.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_is_mov.c \
+		  $(SRCDIR)/graphics/pieces/bitmap_pieces.c \
+		  $(SRCDIR)/game/chessboard.cpp
 
-all: $(TARGET)
+OBJS		= $(patsubst $(SRCDIR)/%.c,$(OBJDIR)/%.o,$(filter %.c,$(SRCS))) \
+		  $(patsubst $(SRCDIR)/%.cpp,$(OBJDIR)/%.o,$(filter %.cpp,$(SRCS)))
 
-$(TARGET): $(OBJS)
-	$(CC) $^ $(LINKFLAG) -o $@
+DIRS		= $(sort $(dir $(OBJS)))
 
-$(OBJDIR)/%.o: $(SRCDIR)/%.c
+# ------------------------------------------------------------------
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(CXX) $(OBJS) $(LINKFLAGS) -o $(NAME)
+
+# Compilation C
+$(OBJDIR)/%.o: $(SRCDIR)/%.c | $(DIRS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# Compilation C++
+$(OBJDIR)/%.o: $(SRCDIR)/%.cpp | $(DIRS)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Création des dossiers objets
+$(DIRS):
+	mkdir -p $@
+
 clean:
-	find $(OBJDIR) -name "*.o" -type f -delete
+	rm -rf $(OBJDIR)
 
 fclean: clean
-	rm -f $(TARGET)
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
